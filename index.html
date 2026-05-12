@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大灣高中 114 年下學期第二次課務會議</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1a2e;--ink2:#3d3d5c;--muted:#7a7a9a;--line:#e2e2ee;
+  --bg:#f8f8fc;--white:#fff;--accent:#4a6fa5;--accent2:#c47c5a;--accent3:#5a9e7c;
+  --tag-blue:#e8eef8;--tag-blue-t:#2c5282;--tag-teal:#e6f4ed;--tag-teal-t:#276749;
+  --tag-amber:#fdf3e6;--tag-amber-t:#744210;--tag-purple:#f0ebfa;--tag-purple-t:#553c9a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:18px}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.7}
+.hero{background:var(--ink);color:#fff;padding:3rem 2rem 2.5rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(74,111,165,.25),transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(196,124,90,.15),transparent 50%)}
+.hero-label{font-size:14px;letter-spacing:.15em;color:rgba(255,255,255,.5);text-transform:uppercase;margin-bottom:.75rem;position:relative}
+.hero h1{font-family:'Noto Serif TC',serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;line-height:1.4;position:relative;margin-bottom:1rem}
+.hero-chips{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;position:relative}
+.hero-chip{font-size:14px;padding:5px 14px;border:1px solid rgba(255,255,255,.2);border-radius:20px;color:rgba(255,255,255,.65)}
+.container{max-width:900px;margin:0 auto;padding:2rem 1.5rem}
+.nav{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.nav-btn{font-size:15px;font-family:'Noto Sans TC',sans-serif;padding:8px 18px;border:1px solid var(--line);border-radius:20px;background:var(--white);color:var(--ink2);cursor:pointer;transition:all .2s}
+.nav-btn:hover,.nav-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.section{display:none;animation:fadeIn .25s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.sec-head{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:2px solid var(--ink)}
+.sec-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.sec-head h2{font-family:'Noto Serif TC',serif;font-size:1.5rem;font-weight:700}
+.sec-head .sub{font-size:14px;color:var(--muted);margin-top:1px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;margin-bottom:1rem;overflow:hidden}
+.card-head{padding:1rem 1.25rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;transition:background .15s}
+.card-head:hover{background:#f4f4f9}
+.card-title{font-size:16px;font-weight:500}
+.card-meta{font-size:13px;color:var(--muted);margin-top:2px}
+.chevron{font-size:16px;color:var(--muted);transition:transform .2s;flex-shrink:0}
+.chevron.open{transform:rotate(180deg)}
+.card-body{padding:0 1.25rem;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .2s}
+.card-body.open{max-height:5000px;padding:4px 1.25rem 1.25rem}
+/* Tables */
+.tbl-wrap{overflow-x:auto;border-radius:8px;border:1px solid var(--line);margin-top:.75rem}
+table.main{width:100%;border-collapse:collapse;font-size:15px}
+table.main thead tr{background:var(--ink);color:#fff}
+table.main thead th{padding:10px 14px;text-align:center;font-weight:500;white-space:nowrap}
+table.main thead th:first-child{text-align:left}
+table.main tbody tr:nth-child(even){background:#f8f8fc}
+table.main tbody tr:hover{background:#eeeef8}
+table.main tbody td{padding:9px 14px;border-bottom:1px solid var(--line);text-align:center;color:var(--ink2)}
+table.main tbody td:first-child{text-align:left;font-weight:500;color:var(--ink)}
+table.main tfoot tr{background:var(--ink);color:#fff}
+table.main tfoot td{padding:10px 14px;text-align:center;font-weight:700}
+table.main tfoot td:first-child{text-align:left}
+/* Editable table cells */
+.cell-editable{position:relative;cursor:pointer}
+.cell-editable:hover{background:rgba(74,111,165,.08)!important}
+.cell-editable .cell-edit-icon{display:none;position:absolute;top:4px;right:4px;font-size:10px;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:4px;padding:1px 4px}
+.cell-editable:hover .cell-edit-icon{display:block}
+.cell-edit-input{width:100%;font-family:'Noto Sans TC',sans-serif;font-size:14px;border:2px solid var(--accent);border-radius:6px;padding:4px 8px;color:var(--ink);background:#fff;display:none}
+.cell-edit-input:focus{outline:none}
+/* Domain tags */
+.dtag{display:inline-block;padding:3px 9px;border-radius:12px;font-size:13px;font-weight:500}
+.d-ch{background:#fef0f0;color:#9b2c2c}.d-en{background:#e8f0fe;color:#1a56a0}
+.d-ma{background:#f0f4e8;color:#276749}.d-sc{background:#fef4e6;color:#7b4d00}
+.d-ar{background:#f3e8fe;color:#6b21a8}.d-ss{background:#e6f4f1;color:#065f46}
+.d-ot{background:#f1f1f1;color:#4a5568}
+/* Info rows */
+.info-row{display:flex;gap:.5rem;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.info-row:last-child{border-bottom:none}
+.info-label{color:var(--muted);white-space:nowrap;min-width:90px;font-size:14px;padding-top:2px;flex-shrink:0}
+.info-val{color:var(--ink);line-height:1.6;flex:1;position:relative}
+.info-text{font-size:15px;display:block}
+.info-edit-btn{display:none;position:absolute;top:0;right:0;font-size:11px;padding:2px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted);cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:all .15s}
+.info-val:hover .info-edit-btn{display:block}
+.info-edit-btn:hover{border-color:var(--accent);color:var(--accent)}
+.info-edit-btn.saving{background:var(--accent);color:#fff;border-color:var(--accent)}
+.info-textarea{width:100%;font-family:'Noto Sans TC',sans-serif;font-size:15px;line-height:1.6;border:1.5px solid var(--accent);border-radius:8px;padding:8px 10px;resize:vertical;color:var(--ink);background:#fff;display:none;margin-top:2px}
+.info-textarea:focus{outline:none}
+/* Badges */
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:12px;font-size:13px;font-weight:500;margin-right:4px;margin-bottom:2px}
+.bd-date{background:var(--tag-blue);color:var(--tag-blue-t)}
+.bd-loc{background:var(--tag-teal);color:var(--tag-teal-t)}
+.bd-num{background:var(--tag-purple);color:var(--tag-purple-t)}
+/* Stat grid */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.75rem 0}
+.stat-box{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.stat-box .s-label{font-size:13px;color:var(--muted);margin-bottom:4px}
+.stat-box .s-val{font-size:18px;font-weight:500;color:var(--ink)}
+/* Sub-section */
+.sub-sec{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:.05em;margin:1rem 0 .5rem;padding-bottom:4px;border-bottom:1px solid var(--line)}
+/* Timeline */
+.timeline{position:relative;padding-left:22px}
+.timeline::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.tl-item{position:relative;padding:0 0 12px 18px;font-size:15px}
+.tl-item::before{content:'';position:absolute;left:-17px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--white)}
+.tl-date{font-size:13px;font-weight:500;color:var(--accent);margin-bottom:2px}
+.tl-text{color:var(--ink2);line-height:1.6}
+/* Teacher rows */
+.teacher-row{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;gap:.5rem;align-items:flex-start}
+.teacher-row:last-child{border-bottom:none}
+.t-tag{font-size:13px;padding:3px 9px;border-radius:8px;font-weight:500;flex-shrink:0;margin-top:2px}
+.t-vol{background:var(--tag-blue);color:var(--tag-blue-t)}
+.t-obl{background:var(--tag-amber);color:var(--tag-amber-t)}
+.t-new{background:var(--tag-teal);color:var(--tag-teal-t)}
+.t-pri{background:var(--tag-purple);color:var(--tag-purple-t)}
+.t-bak{background:#f1f1f1;color:#4a5568}
+/* Edit bar for block edits */
+.edit-bar{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-bottom:6px}
+.edit-btn{font-size:12px;padding:4px 12px;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:all .15s}
+.edit-btn:hover{border-color:var(--accent);color:var(--accent)}
+.edit-btn.saving{background:var(--accent);color:#fff;border-color:var(--accent)}
+.editable-view{font-size:15px;color:var(--ink2);line-height:1.7;min-height:28px}
+.editable-area{width:100%;font-family:'Noto Sans TC',sans-serif;font-size:15px;line-height:1.7;border:1.5px solid var(--accent);border-radius:8px;padding:8px 12px;resize:vertical;color:var(--ink);background:#fff;display:none}
+.editable-area:focus{outline:none}
+/* Proposal */
+.proposal{border-left:3px solid var(--accent);border-radius:0 8px 8px 0;background:var(--white);padding:14px 16px;margin-bottom:.75rem}
+.proposal.p2{border-color:var(--accent2)}
+.proposal h4{font-size:15px;font-weight:500;margin-bottom:5px}
+/* Note blocks */
+.note-block{background:#fdfcf8;border:1px solid #e8e4d8;border-radius:10px;padding:14px 16px;margin-bottom:1rem}
+.note-label{font-size:15px;font-weight:500;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.note-row{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.note-row:last-child{margin-bottom:0}
+.note-tag{font-size:14px;font-weight:500;color:#fff;background:#888;border-radius:6px;padding:4px 10px;white-space:nowrap;margin-top:2px;flex-shrink:0}
+.note-row textarea{flex:1;font-family:'Noto Sans TC',sans-serif;font-size:15px;line-height:1.6;border:1px solid #ddd;border-radius:8px;padding:10px 12px;resize:vertical;color:var(--ink);background:#fff;transition:border-color .2s}
+.note-row textarea:focus{outline:none;border-color:var(--accent)}
+.add-misc-btn{font-family:'Noto Sans TC',sans-serif;font-size:14px;font-weight:500;padding:6px 15px;background:#fff;color:var(--accent);border:1.5px solid var(--accent);border-radius:8px;cursor:pointer;transition:all .2s}
+.add-misc-btn:hover{background:var(--accent);color:#fff}
+.del-btn{font-size:12px;padding:3px 10px;background:none;border:1px solid #ccc;border-radius:6px;color:#999;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:all .15s}
+.del-btn:hover{border-color:#e55;color:#e55}
+.misc-num{font-size:14px;font-weight:500;color:var(--muted)}
+.dl-btn{font-family:'Noto Sans TC',sans-serif;font-size:16px;font-weight:500;padding:12px 32px;background:var(--ink);color:#fff;border:none;border-radius:10px;cursor:pointer;transition:opacity .2s}
+.dl-btn:hover{opacity:.85}
+@media(max-width:600px){.nav-btn{font-size:13px;padding:6px 12px}.stat-grid{grid-template-columns:1fr}}
+/* Modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal-box{background:#fff;border-radius:16px;width:100%;max-width:600px;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:modalIn .2s ease}
+.modal-wide{max-width:820px;width:95vw}
+@keyframes modalIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line);font-size:16px;font-weight:500;color:var(--ink);flex-shrink:0}
+.modal-close{background:none;border:none;font-size:20px;color:var(--muted);cursor:pointer;padding:2px 8px;border-radius:6px;transition:background .15s}
+.modal-close:hover{background:#f0f0f0}
+.modal-body{padding:20px 22px;overflow-y:auto;font-size:15px;color:var(--ink2);line-height:1.7}
+@media print{
+  body{background:#fff}
+  .hero,.nav,.container>.section,.edit-bar,.edit-btn,.add-misc-btn,.del-btn,.dl-btn,.info-edit-btn,.cell-edit-icon{display:none!important}
+  #print-area{display:block!important}
+}
+#print-area{display:none;font-family:'Noto Sans TC',sans-serif;font-size:13px;color:#111;line-height:1.7;padding:1.5cm}
+#print-area h1{font-size:18px;text-align:center;font-weight:700;margin-bottom:4px}
+#print-area .ps{text-align:center;color:#666;font-size:12px;margin-bottom:20px;border-bottom:2px solid #111;padding-bottom:8px}
+#print-area .pp{margin-bottom:18px}
+#print-area .pt{font-size:14px;font-weight:700;background:#1a1a2e;color:#fff;padding:5px 12px;border-radius:3px;margin-bottom:6px}
+#print-area .pb{font-size:12px;color:#333;margin-bottom:6px}
+#print-area .pl{font-size:11px;color:#888;margin-bottom:3px;font-weight:500;margin-top:8px}
+#print-area .pd{border:1px solid #ccc;border-radius:4px;padding:8px 12px;min-height:40px;font-size:13px;background:#fafafa;white-space:pre-wrap}
+#print-area table{width:100%;border-collapse:collapse;font-size:11px;margin:6px 0 10px}
+#print-area thead th{background:#1a1a2e;color:#fff;padding:5px 8px;text-align:center}
+#print-area thead th:first-child{text-align:left}
+#print-area tbody td{padding:4px 8px;border:1px solid #ddd;text-align:center}
+#print-area tbody td:first-child{text-align:left;font-weight:500}
+#print-area tfoot td{background:#1a1a2e;color:#fff;padding:5px 8px;text-align:center;font-weight:700}
+#print-area .pf{margin-top:24px;padding-top:8px;border-top:1px solid #ccc;font-size:11px;color:#888;text-align:right}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">大灣高中 · 課務會議</div>
+  <h1>114 學年度下學期<br>第二次課務會議 題綱</h1>
+  <div class="hero-chips">
+    <span class="hero-chip">一、工作報告</span>
+    <span class="hero-chip">二、提案討論</span>
+    <span class="hero-chip">三、臨時動議</span>
+  </div>
+</div>
+
+<div class="container">
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('exp',this)">實驗研究組</button>
+  <button class="nav-btn" onclick="showSection('exam',this)">試務組</button>
+  <button class="nav-btn" onclick="showSection('student',this)">學務處</button>
+  <button class="nav-btn" onclick="showSection('counsel',this)">輔導室</button>
+  <button class="nav-btn" onclick="showSection('proposal',this)">提案討論</button>
+</nav>
+
+<!-- ===== 實驗研究組 ===== -->
+<div id="sec-exp" class="section active">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:#e8eef8">🔬</div>
+    <div><h2>實驗研究組</h2><div class="sub">115 學年課程規劃 / 競賽 / 暑期行程</div></div>
+  </div>
+
+  <!-- 高二多元 -->
+  <div class="card">
+    <div class="card-head" onclick="toggleCard(this)">
+      <div><div class="card-title">高二多元選修</div><div class="card-meta">週五 3–4 節</div></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="tbl-wrap">
+        <table class="main" id="tb-g2">
+          <thead><tr><th>#</th><th>領域</th><th>教師</th><th>課程名稱</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><span class="dtag d-ch">國</span></td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>許文聰</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>悅讀你的世界</td></tr>
+            <tr><td>2</td><td><span class="dtag d-en">英</span></td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>張秀如</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>趣讀英文／跟著 YT 學英文</td></tr>
+            <tr><td>3</td><td><span class="dtag d-ma">數</span></td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>趙令勤</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>發現生活中的數學</td></tr>
+            <tr><td>4</td><td><span class="dtag d-ma">數</span></td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>葉緗庭</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>數學與電腦繪圖</td></tr>
+            <tr><td>5</td><td><span class="dtag d-sc">自</span></td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>曾煥升</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>酸鹼的世界</td></tr>
+            <tr><td>6</td><td><span class="dtag d-ar">藝</span></td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>黃志燻</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>程式設計（前導）</td></tr>
+            <tr><td>7</td><td><span class="dtag d-ot">其他</span></td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>紀松佐</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>《「詠」往直前：Prompt 咒語實習生》（遠距＋前導）</td></tr>
+            <tr><td>8</td><td><span class="dtag d-ot">其他</span></td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>福田優香</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>日本語初級</td></tr>
+            <tr><td>9</td><td><span class="dtag d-ot">其他</span></td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>一中／黃鈺庭</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>Python 入門（綁定整學年，下開進階）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 高三多元 -->
+  <div class="card">
+    <div class="card-head" onclick="toggleCard(this)">
+      <div><div class="card-title">高三多元選修</div><div class="card-meta">週三 3–4 節</div></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="tbl-wrap">
+        <table class="main" id="tb-g3">
+          <thead><tr><th>#</th><th>領域</th><th>教師</th><th>課程名稱</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><span class="dtag d-ch">國</span></td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>陳貞俐</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>飲食文學的欣賞與創作</td></tr>
+            <tr><td>2</td><td><span class="dtag d-en">英</span></td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>英文科</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>英文真遊趣：臺日線上交流（國際教育）</td></tr>
+            <tr><td>3</td><td><span class="dtag d-en">英</span></td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>陳榮堂</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>閱讀 HOT 新聞</td></tr>
+            <tr><td>4</td><td><span class="dtag d-ma">數</span></td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>農寶姈</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>數學多元思考與問題解決（下：生活與數學桌遊）</td></tr>
+            <tr><td>5</td><td><span class="dtag d-ma">數</span></td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>張庭芳</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>從電影看數學（數學家的小故事）</td></tr>
+            <tr><td>6</td><td><span class="dtag d-sc">自</span></td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>物理科</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>蘋果樹下的人生</td></tr>
+            <tr><td>7</td><td><span class="dtag d-ar">藝</span></td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>楊千慧</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>一起 fun 音樂</td></tr>
+            <tr><td>8</td><td><span class="dtag d-ss">社</span></td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>公民科</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>愛情社會學</td></tr>
+            <tr><td>9</td><td><span class="dtag d-ot">其他</span></td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>紀松佐</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>人工智慧倫理：倫理批判思考工具到公平（大學遠距，綁學年）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 高一彈性 -->
+  <div class="card">
+    <div class="card-head" onclick="toggleCard(this)">
+      <div><div class="card-title">高一彈性學習</div><div class="card-meta">週二 5–6 節</div></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="tbl-wrap">
+        <table class="main" id="tb-g1">
+          <thead><tr><th>#</th><th>開課單位／教師</th><th>課程名稱</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>鄭阿乃老師（自由自在攝影室）</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>用影像記錄生活</td></tr>
+            <tr><td>2</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>轉個彎工作室</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>地方探索與活動企劃</td></tr>
+            <tr><td>3</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>紀松伶老師</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>優雅的競技：拉丁舞入門</td></tr>
+            <tr><td>4</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>南應大教授林郁廷</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>形象設計</td></tr>
+            <tr><td>5</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>朱繪宇老師</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>手做療癒羊毛氈</td></tr>
+            <tr><td>6</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>楊婷如、楊子慧老師</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>玩出科學腦：創意設計大挑戰</td></tr>
+            <tr><td>7</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>陳雅慧教師</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>家政好好玩</td></tr>
+            <tr><td>8</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>福田優香</td><td class="cell-editable" ondblclick="editCell(this)"><span class="cell-edit-icon">✏</span>日本老師帶你認識日本文化</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 重要資訊 -->
+  <div class="card">
+    <div class="card-head" onclick="toggleCard(this)">
+      <div><div class="card-title">重要資訊 · 競賽 · 銜接課程 · 暑期行程</div></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="sub-sec">高一選組預估</div>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="s-label">社會組</div><div class="s-val">2 班（66 人）</div></div>
+        <div class="stat-box"><div class="s-label">自然組</div><div class="s-val">4 班（140 人）</div></div>
+      </div>
+      <div class="sub-sec">英語文競賽</div>
+      <div class="info-row"><span class="info-label">英文作文</span><div class="info-val"><span class="badge bd-date">5/25（一）10:05–11:55</span><span class="badge bd-loc">三棟二樓視聽教室</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-eng1',this)">✏</button><textarea id="ie-eng1" class="info-textarea" rows="2"></textarea></div></div>
+      <div class="info-row"><span class="info-label">英語演講</span><div class="info-val"><span class="info-text" id="ie-eng2-view">5/26（二）13:10–16:10，校長室旁會議室</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-eng2',this)">✏</button><textarea id="ie-eng2" class="info-textarea" rows="2">5/26（二）13:10–16:10，校長室旁會議室</textarea></div></div>
+      <div class="sub-sec">數理競賽（試題最晚 5/23 前繳交）</div>
+      <div class="info-row"><span class="info-label">地科・資訊・數學</span><div class="info-val"><span class="info-text" id="ie-sci1-view">6/4（四）10:05–11:55，視聽教室 / 電腦教室</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-sci1',this)">✏</button><textarea id="ie-sci1" class="info-textarea" rows="2">6/4（四）10:05–11:55，視聽教室 / 電腦教室</textarea></div></div>
+      <div class="info-row"><span class="info-label">物理・化學・生物</span><div class="info-val"><span class="info-text" id="ie-sci2-view">6/4（四）13:10–15:00，各科實驗室</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-sci2',this)">✏</button><textarea id="ie-sci2" class="info-textarea" rows="2">6/4（四）13:10–15:00，各科實驗室</textarea></div></div>
+      <div class="sub-sec">銜接課程初步規畫</div>
+      <div style="margin-bottom:10px">
+        <button class="attach-btn" style="font-size:13px;padding:6px 14px" onclick="openModal('modal-swot')">📊 大灣高中 SWOT 分析儀表板</button>
+      </div>
+      <div class="info-row"><span class="info-label">時間</span><div class="info-val"><span class="info-text" id="ie-bri1-view">6/12 報到後，6/15–6/26 共兩週，十個半天</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-bri1',this)">✏</button><textarea id="ie-bri1" class="info-textarea" rows="2">6/12 報到後，6/15–6/26 共兩週，十個半天</textarea></div></div>
+      <div class="info-row"><span class="info-label">鐘點費</span><div class="info-val"><span class="info-text" id="ie-bri2-view">如高中鐘點支應</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-bri2',this)">✏</button><textarea id="ie-bri2" class="info-textarea" rows="2">如高中鐘點支應</textarea></div></div>
+      <div class="info-row"><span class="info-label">課表</span><div class="info-val"><span class="info-text" id="ie-bri3-view">每週國英數各 4 節、社會自然各 3 節、藝術 1、體育 1；科內可依人員自由調度</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-bri3',this)">✏</button><textarea id="ie-bri3" class="info-textarea" rows="3">每週國英數各 4 節、社會自然各 3 節、藝術 1、體育 1；科內可依人員自由調度</textarea></div></div>
+      <div class="info-row"><span class="info-label">方向</span><div class="info-val"><span class="info-text" id="ie-bri4-view">銜接高中、適應高中為方向，內容不限；如需列印講義，教務處可協助</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-bri4',this)">✏</button><textarea id="ie-bri4" class="info-textarea" rows="2">銜接高中、適應高中為方向，內容不限；如需列印講義，教務處可協助</textarea></div></div>
+      <div class="info-row"><span class="info-label">回饋</span><div class="info-val"><span class="info-text" id="ie-bri5-view">結束後將蒐集授課意見，作為來年調整依據</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-bri5',this)">✏</button><textarea id="ie-bri5" class="info-textarea" rows="2">結束後將蒐集授課意見，作為來年調整依據</textarea></div></div>
+      <div class="sub-sec">暑期行程預告</div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-date">7/20–8/14</div><div class="tl-text">高三暑輔（四週）</div></div>
+        <div class="tl-item"><div class="tl-date">7/20–8/7</div><div class="tl-text">高二暑輔（三週）</div></div>
+        <div class="tl-item"><div class="tl-date">8/7（五）</div><div class="tl-text">高一新生訓練</div></div>
+        <div class="tl-item"><div class="tl-date">8/10–8/14</div><div class="tl-text">高一暑輔（一週）</div></div>
+      </div>
+      <div class="sub-sec">其他事項</div>
+      <div class="info-row"><span class="info-label">課程發展委員會</span><div class="info-val"><span class="info-text" id="ie-oth1-view">5/14（四）12:00–13:00，請委員空下時間</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-oth1',this)">✏</button><textarea id="ie-oth1" class="info-textarea" rows="2">5/14（四）12:00–13:00，請委員空下時間</textarea></div></div>
+      <div class="info-row"><span class="info-label">畢業典禮</span><div class="info-val"><span class="info-text" id="ie-oth2-view">6/8（一），高一高二正常上課，無第八節，無晚自習</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-oth2',this)">✏</button><textarea id="ie-oth2" class="info-textarea" rows="2">6/8（一），高一高二正常上課，無第八節，無晚自習</textarea></div></div>
+      <div class="info-row"><span class="info-label">跨校遠距社群</span><div class="info-val"><span class="info-text" id="ie-oth3-view">歡迎有興趣老師加入，好玩好吃好喝好學</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-oth3',this)">✏</button><textarea id="ie-oth3" class="info-textarea" rows="2">歡迎有興趣老師加入，好玩好吃好喝好學</textarea></div></div>
+      <div class="info-row"><span class="info-label">AI 工具講座</span><div class="info-val"><span class="info-text" id="ie-oth4-view">各領域擇一時間，預計 2 小時，辦理前導影片及 AI 實用工具介紹</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-oth4',this)">✏</button><textarea id="ie-oth4" class="info-textarea" rows="2">各領域擇一時間，預計 2 小時，辦理前導影片及 AI 實用工具介紹</textarea></div></div>
+      <div class="info-row"><span class="info-label">講師增能</span><div class="info-val"><span class="info-text" id="ie-oth5-view">鼓勵各領域邀請講師，高優計畫仍有額度可運用</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-oth5',this)">✏</button><textarea id="ie-oth5" class="info-textarea" rows="2">鼓勵各領域邀請講師，高優計畫仍有額度可運用</textarea></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 試務組 ===== -->
+<div id="sec-exam" class="section">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:#e6f4ed">📋</div>
+    <div><h2>試務組</h2><div class="sub">審題機制 / 分組調查 / 補考時程</div></div>
+  </div>
+  <div class="card">
+    <div class="card-head" onclick="toggleCard(this)">
+      <div><div class="card-title">建立審題機制</div></div><span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="edit-bar"><button class="edit-btn" onclick="toggleBlockEdit('be-exam1',this)">✏ 編輯</button></div>
+      <div id="be-exam1-view" class="editable-view">依教育部要求，實施辦法詳如附件，請各科討論審題輪值方式；建議可利用 AI 工具輔助提升效率。</div>
+      <textarea id="be-exam1" class="editable-area" rows="3">依教育部要求，實施辦法詳如附件，請各科討論審題輪值方式；建議可利用 AI 工具輔助提升效率。</textarea>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head" onclick="toggleCard(this)">
+      <div><div class="card-title">升級分組 / 轉組調查</div></div><span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="info-row"><span class="info-label">宣布時間</span><div class="info-val"><span class="info-text" id="ie-gr1-view">6/8（一）課程說明會</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-gr1',this)">✏</button><textarea id="ie-gr1" class="info-textarea" rows="2">6/8（一）課程說明會</textarea></div></div>
+      <div class="info-row"><span class="info-label">協助</span><div class="info-val"><span class="info-text" id="ie-gr2-view">請導師、課諮師及輔導教師給予諮詢協助</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-gr2',this)">✏</button><textarea id="ie-gr2" class="info-textarea" rows="2">請導師、課諮師及輔導教師給予諮詢協助</textarea></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head" onclick="toggleCard(this)">
+      <div><div class="card-title">115 年大學分科測驗</div></div><span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="info-row"><span class="info-label">日期</span><div class="info-val"><span class="info-text" id="ie-cee1-view">7/11–7/12（六日）</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-cee1',this)">✏</button><textarea id="ie-cee1" class="info-textarea" rows="2">7/11–7/12（六日）</textarea></div></div>
+      <div class="info-row"><span class="info-label">說明</span><div class="info-val"><span class="info-text" id="ie-cee2-view">請高三導師及任課教師依考場服務編組出席，出席者給予補休。</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-cee2',this)">✏</button><textarea id="ie-cee2" class="info-textarea" rows="2">請高三導師及任課教師依考場服務編組出席，出席者給予補休。</textarea></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head" onclick="toggleCard(this)">
+      <div><div class="card-title">下學期高中部補考</div></div><span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="info-row"><span class="info-label">高二</span><div class="info-val"><span class="info-text" id="ie-mk1-view">7/14（二）</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-mk1',this)">✏</button><textarea id="ie-mk1" class="info-textarea" rows="1">7/14（二）</textarea></div></div>
+      <div class="info-row"><span class="info-label">高一</span><div class="info-val"><span class="info-text" id="ie-mk2-view">7/15（三）</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-mk2',this)">✏</button><textarea id="ie-mk2" class="info-textarea" rows="1">7/15（三）</textarea></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 學務處 ===== -->
+<div id="sec-student" class="section">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:#fdf3e6">🏫</div>
+    <div><h2>學務處</h2><div class="sub">期末教室搬遷 / 115 學年導師遴選</div></div>
+  </div>
+  <div class="card">
+    <div class="card-head" onclick="toggleCard(this)">
+      <div><div class="card-title">期末教室搬遷規劃</div></div><span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="info-row"><span class="info-label">高二升高三</span><div class="info-val"><span class="info-text" id="ie-rm1-view">6/22（一）第三節，搬遷至高三新教室</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-rm1',this)">✏</button><textarea id="ie-rm1" class="info-textarea" rows="2">6/22（一）第三節，搬遷至高三新教室</textarea></div></div>
+      <div class="info-row"><span class="info-label">高一升高二</span><div class="info-val"><span class="info-text" id="ie-rm2-view">涉及重新編班，本學期教室維持不動，休業式當天教室淨空即可</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-rm2',this)">✏</button><textarea id="ie-rm2" class="info-textarea" rows="2">涉及重新編班，本學期教室維持不動，休業式當天教室淨空即可</textarea></div></div>
+      <div class="info-row"><span class="info-label">清掃責任</span><div class="info-val"><span class="info-text" id="ie-rm3-view">搬遷後至休業式前，各班仍需回原「114 學年度負責區域」清掃</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-rm3',this)">✏</button><textarea id="ie-rm3" class="info-textarea" rows="2">搬遷後至休業式前，各班仍需回原「114 學年度負責區域」清掃</textarea></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head" onclick="toggleCard(this)">
+      <div><div class="card-title">115 學年度導師遴選清冊</div><div class="card-meta">共需編制 9 名導師</div></div><span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="stat-grid">
+        <div class="stat-box"><div class="s-label">高一導師</div><div class="s-val">6 名</div></div>
+        <div class="stat-box"><div class="s-label">高二導師</div><div class="s-val">3 名（輪休）</div></div>
+      </div>
+      <div class="sub-sec">已確認 6 名</div>
+      <div class="teacher-row"><span class="t-tag t-vol">自願</span><span>王朝陽師、曾煥升師、丁素梅師</span></div>
+      <div class="teacher-row"><span class="t-tag t-obl">義務</span><span>彭瑞萱師（需補足 1 年高一導師資歷）</span></div>
+      <div class="teacher-row"><span class="t-tag t-new">新進</span><span>新進英文教師 ×1、新進地科教師 ×1</span></div>
+      <div class="sub-sec">尚缺 3 名（積分遞補）</div>
+      <div class="teacher-row"><span class="t-tag t-pri">正取</span><span>周宜蓁（4 分）・黃玉（9 分）・翁祥彬（10 分）</span></div>
+      <div class="teacher-row"><span class="t-tag t-bak">備用</span><span>黃品頻（17 分）・林佳霈（18 分）・林淑珍（21 分）</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 輔導室 ===== -->
+<div id="sec-counsel" class="section">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:#f0ebfa">💜</div>
+    <div><h2>輔導室</h2><div class="sub">模擬面試 / SEL 活動</div></div>
+  </div>
+  <div class="card">
+    <div class="card-head" onclick="toggleCard(this)">
+      <div><div class="card-title">個人申請模擬面試</div></div><span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="info-row"><span class="info-label">狀態</span><div class="info-val"><span class="info-text" id="ie-int1-view">已順利結束，感謝所有高中部老師們的協助 🌻</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-int1',this)">✏</button><textarea id="ie-int1" class="info-textarea" rows="2">已順利結束，感謝所有高中部老師們的協助 🌻</textarea></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head" onclick="toggleCard(this)">
+      <div><div class="card-title">SEL 教師支持性團體（第三次）</div><div class="card-meta">主題：精油舒壓</div></div><span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="info-row"><span class="info-label">時間</span><div class="info-val"><span class="info-text" id="ie-sel1-view">5/15（五）14:00–16:00</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-sel1',this)">✏</button><textarea id="ie-sel1" class="info-textarea" rows="1">5/15（五）14:00–16:00</textarea></div></div>
+      <div class="info-row"><span class="info-label">地點</span><div class="info-val"><span class="info-text" id="ie-sel2-view">D208 教室</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-sel2',this)">✏</button><textarea id="ie-sel2" class="info-textarea" rows="1">D208 教室</textarea></div></div>
+      <div class="info-row"><span class="info-label">名額</span><div class="info-val"><span class="info-text" id="ie-sel3-view">6–8 人，請老師們線上報名</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-sel3',this)">✏</button><textarea id="ie-sel3" class="info-textarea" rows="1">6–8 人，請老師們線上報名</textarea></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head" onclick="toggleCard(this)">
+      <div><div class="card-title">SEL 尋嘗日牌卡工作坊</div><div class="card-meta">邀請高中部學生參與</div></div><span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="sub-sec">生活興趣探索卡</div>
+      <div class="info-row"><span class="info-label">時間</span><div class="info-val"><span class="info-text" id="ie-ws1-view">5/29（五）9:30–12:10</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-ws1',this)">✏</button><textarea id="ie-ws1" class="info-textarea" rows="1">5/29（五）9:30–12:10</textarea></div></div>
+      <div class="info-row"><span class="info-label">地點</span><div class="info-val"><span class="info-text" id="ie-ws2-view">一樓會議室</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-ws2',this)">✏</button><textarea id="ie-ws2" class="info-textarea" rows="1">一樓會議室</textarea></div></div>
+      <div class="info-row"><span class="info-label">名額</span><div class="info-val"><span class="info-text" id="ie-ws3-view">高中部 10 名</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-ws3',this)">✏</button><textarea id="ie-ws3" class="info-textarea" rows="1">高中部 10 名</textarea></div></div>
+      <div class="sub-sec">特質卡</div>
+      <div class="info-row"><span class="info-label">時間</span><div class="info-val"><span class="info-text" id="ie-ws4-view">6/5（五）9:30–12:10</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-ws4',this)">✏</button><textarea id="ie-ws4" class="info-textarea" rows="1">6/5（五）9:30–12:10</textarea></div></div>
+      <div class="info-row"><span class="info-label">地點</span><div class="info-val"><span class="info-text" id="ie-ws5-view">一樓會議室</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-ws5',this)">✏</button><textarea id="ie-ws5" class="info-textarea" rows="1">一樓會議室</textarea></div></div>
+      <div class="info-row"><span class="info-label">名額</span><div class="info-val"><span class="info-text" id="ie-ws6-view">高中部 10 名</span><button class="info-edit-btn" onclick="toggleInfoEdit('ie-ws6',this)">✏</button><textarea id="ie-ws6" class="info-textarea" rows="1">高中部 10 名</textarea></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 提案討論 ===== -->
+<div id="sec-proposal" class="section">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:#fceae8">📌</div>
+    <div><h2>提案討論</h2><div class="sub">暑輔課表 / 模擬考版本 / 臨時動議</div></div>
+  </div>
+
+
+
+  <div class="proposal">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px">
+      <h4>提案一｜115 學年暑期輔導高中部各班任課時數</h4>
+      <button class="edit-btn" onclick="toggleBlockEdit('be-p1h',this)" style="flex-shrink:0">✏ 編輯</button>
+    </div>
+    <div id="be-p1h-view" class="editable-view" style="font-size:14px;color:var(--ink2)">今年暑輔預計上到第六節（15:00），各班科目時數規劃如下，請討論。</div>
+    <textarea id="be-p1h" class="editable-area" rows="2">今年暑輔預計上到第六節（15:00），各班科目時數規劃如下，請討論。</textarea>
+  </div>
+  <div class="tbl-wrap" style="border-radius:8px;border:1px solid var(--line);overflow-x:auto;margin-bottom:.75rem">
+    <table class="main">
+      <thead><tr><th style="text-align:left">科目</th><th>高三文組</th><th>高三理組</th><th>高二文組</th><th>高二理組</th><th>高一新生</th></tr></thead>
+      <tbody>
+        <tr><td>班級輔導</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td></tr>
+        <tr><td>國文</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+        <tr><td>英文</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+        <tr><td>數學</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+        <tr><td>歷史</td><td>4</td><td></td><td>2</td><td></td><td></td></tr>
+        <tr><td>地理</td><td>4</td><td></td><td>2</td><td></td><td></td></tr>
+        <tr><td>公民</td><td>4</td><td></td><td>2</td><td></td><td></td></tr>
+        <tr><td>地科</td><td></td><td>2</td><td></td><td></td><td>2</td></tr>
+        <tr><td>物理</td><td></td><td>5</td><td></td><td>5</td><td>2</td></tr>
+        <tr><td>化學</td><td></td><td>5</td><td></td><td>5</td><td></td></tr>
+        <tr><td>生物</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>電腦</td><td></td><td></td><td>2</td><td></td><td>2</td></tr>
+        <tr><td>體育</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
+        <tr><td>國防</td><td></td><td>2</td><td>2</td><td>2</td><td></td></tr>
+        <tr><td>社團活動</td><td></td><td></td><td></td><td></td><td>2</td></tr>
+        <tr><td>教務/學務</td><td></td><td></td><td></td><td></td><td>2</td></tr>
+        <tr><td>自習</td><td>0</td><td>0</td><td>2</td><td>0</td><td>1</td></tr>
+      </tbody>
+      <tfoot><tr><td>節數總計</td><td>30</td><td>30</td><td>30</td><td>30</td><td>30</td></tr></tfoot>
+    </table>
+  </div>
+  <div class="note-block">
+    <div class="note-label">📝 討論記錄</div>
+    <div class="note-row"><span class="note-tag">決議</span><textarea id="note-p1-result" placeholder="請輸入決議內容…" rows="3"></textarea></div>
+  </div>
+  <div class="proposal p2">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px">
+      <h4>提案二｜115 學年度第一學期模擬考版本</h4>
+      <button class="edit-btn" onclick="toggleBlockEdit('be-p2h',this)" style="flex-shrink:0">✏ 編輯</button>
+    </div>
+    <div id="be-p2h-view" class="editable-view" style="font-size:14px;color:var(--ink2)">各版本模擬考時間如螢幕行事曆。下學期費用以招標方式處理，將本學期末先行調查高三學生欲報考科目，以作為招標依據，並將模擬考費用併入註冊單。</div>
+    <textarea id="be-p2h" class="editable-area" rows="3">各版本模擬考時間如螢幕行事曆。下學期費用以招標方式處理，將本學期末先行調查高三學生欲報考科目，以作為招標依據，並將模擬考費用併入註冊單。</textarea>
+  </div>
+  <div class="note-block">
+    <div class="note-label">📝 討論記錄</div>
+    <div class="note-row"><span class="note-tag">決議</span><textarea id="note-p2-result" placeholder="請輸入決議內容…" rows="3"></textarea></div>
+  </div>
+  <div class="proposal" style="border-color:#888;margin-top:1.5rem">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <h4>三、臨時動議</h4>
+      <button class="add-misc-btn" onclick="addMisc()">＋ 新增動議</button>
+    </div>
+  </div>
+  <div id="misc-list"></div>
+  <div style="margin-top:2rem;text-align:center">
+    <button class="dl-btn" onclick="downloadPDF()">⬇ 下載會議紀錄（PDF）</button>
+  </div>
+</div>
+</div>
+
+<!-- Print area -->
+<div id="print-area">
+  <h1>大灣高中 114 年下學期第二次課務會議紀錄</h1>
+  <div class="ps">提案討論紀錄</div>
+  <div class="pp">
+    <div class="pt">提案一｜115 學年暑期輔導高中部各班任課時數</div>
+    <div class="pb" id="pdf-p1h-body"></div>
+    <table><thead><tr><th>科目</th><th>高三文</th><th>高三理</th><th>高二文</th><th>高二理</th><th>高一新生</th></tr></thead>
+    <tbody>
+      <tr><td>班級輔導</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td></tr>
+      <tr><td>國文</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+      <tr><td>英文</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+      <tr><td>數學</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+      <tr><td>歷史</td><td>4</td><td></td><td>2</td><td></td><td></td></tr>
+      <tr><td>地理</td><td>4</td><td></td><td>2</td><td></td><td></td></tr>
+      <tr><td>公民</td><td>4</td><td></td><td>2</td><td></td><td></td></tr>
+      <tr><td>地科</td><td></td><td>2</td><td></td><td></td><td>2</td></tr>
+      <tr><td>物理</td><td></td><td>5</td><td></td><td>5</td><td>2</td></tr>
+      <tr><td>化學</td><td></td><td>5</td><td></td><td>5</td><td></td></tr>
+      <tr><td>生物</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>電腦</td><td></td><td></td><td>2</td><td></td><td>2</td></tr>
+      <tr><td>體育</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
+      <tr><td>國防</td><td></td><td>2</td><td>2</td><td>2</td><td></td></tr>
+      <tr><td>社團活動</td><td></td><td></td><td></td><td></td><td>2</td></tr>
+      <tr><td>教務/學務</td><td></td><td></td><td></td><td></td><td>2</td></tr>
+      <tr><td>自習</td><td>0</td><td>0</td><td>2</td><td>0</td><td>1</td></tr>
+    </tbody>
+    <tfoot><tr><td>節數總計</td><td>30</td><td>30</td><td>30</td><td>30</td><td>30</td></tr></tfoot></table>
+    <div class="pl">決議</div><div class="pd" id="pdf-p1"></div>
+  </div>
+  <div class="pp">
+    <div class="pt">提案二｜115 學年度第一學期模擬考版本</div>
+    <div class="pb" id="pdf-p2h-body"></div>
+    <div class="pl">決議</div><div class="pd" id="pdf-p2"></div>
+  </div>
+  <div class="pp">
+    <div class="pt">三、臨時動議</div>
+    <div id="pdf-misc-items"></div>
+  </div>
+  <div class="pf" id="pdf-footer"></div>
+</div>
+
+<script>
+let miscCount=0;
+function showSection(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+function toggleCard(h){
+  const b=h.nextElementSibling,c=h.querySelector('.chevron');
+  b.classList.toggle('open');c.classList.toggle('open');
+}
+// Block edit (edit-bar style)
+function toggleBlockEdit(id,btn){
+  const view=document.getElementById(id+'-view');
+  const area=document.getElementById(id);
+  const editing=area.style.display==='block';
+  if(editing){
+    view.textContent=area.value;
+    view.style.display='';area.style.display='none';
+    btn.textContent='✏ 編輯';btn.classList.remove('saving');
+  } else {
+    area.value=view.textContent;
+    view.style.display='none';area.style.display='block';area.focus();
+    btn.textContent='💾 儲存';btn.classList.add('saving');
+  }
+}
+// Inline info edit
+function toggleInfoEdit(id,btn){
+  const view=document.getElementById(id+'-view');
+  const area=document.getElementById(id);
+  if(!view||!area)return;
+  const editing=area.style.display==='block';
+  if(editing){
+    view.textContent=area.value;
+    view.style.display='';area.style.display='none';
+    btn.textContent='✏';btn.classList.remove('saving');
+  } else {
+    area.value=view.textContent;
+    view.style.display='none';area.style.display='block';area.focus();
+    btn.textContent='💾';btn.classList.add('saving');
+  }
+}
+// Table cell inline edit
+function editCell(td){
+  if(td.querySelector('input'))return;
+  const icon=td.querySelector('.cell-edit-icon');
+  const orig=td.textContent.trim();
+  td.innerHTML='';
+  const inp=document.createElement('input');
+  inp.type='text';inp.value=orig;inp.className='cell-edit-input';
+  inp.style.display='block';
+  td.appendChild(inp);inp.focus();inp.select();
+  function save(){
+    const val=inp.value.trim()||orig;
+    td.innerHTML='<span class="cell-edit-icon">✏</span>'+val;
+    td.ondblclick=function(){editCell(td);};
+  }
+  inp.addEventListener('blur',save);
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();inp.blur();}if(e.key==='Escape'){inp.value=orig;inp.blur();}});
+}
+function addMisc(){
+  miscCount++;const idx=miscCount;
+  const list=document.getElementById('misc-list');
+  const block=document.createElement('div');
+  block.className='note-block';block.id='misc-block-'+idx;
+  block.innerHTML=`<div class="note-label"><span class="misc-num">動議 ${idx}</span><button class="del-btn" onclick="delMisc(${idx})">✕ 刪除</button></div><div class="note-row"><span class="note-tag">內容</span><textarea id="misc-content-${idx}" placeholder="動議內容…" rows="3"></textarea></div><div class="note-row"><span class="note-tag">決議</span><textarea id="misc-result-${idx}" placeholder="決議內容…" rows="2"></textarea></div>`;
+  list.appendChild(block);block.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function delMisc(idx){const el=document.getElementById('misc-block-'+idx);if(el){el.remove();renumberMisc();}}
+function renumberMisc(){document.querySelectorAll('#misc-list .note-block').forEach((b,i)=>{const l=b.querySelector('.misc-num');if(l)l.textContent='動議 '+(i+1);});}
+function getView(id){const el=document.getElementById(id+'-view');return el?el.textContent.trim():'';}
+function getArea(id){const el=document.getElementById(id);return el?el.value.trim()||el.placeholder:'（未填）';}
+function getNote(id){const el=document.getElementById(id);return el?el.value.trim()||'（未填）':'（未填）';}
+function downloadPDF(){
+  document.getElementById('pdf-p1h-body').textContent=getView('be-p1h');
+  document.getElementById('pdf-p2h-body').textContent=getView('be-p2h');
+  document.getElementById('pdf-p1').textContent=getNote('note-p1-result');
+  document.getElementById('pdf-p2').textContent=getNote('note-p2-result');
+  const mi=document.getElementById('pdf-misc-items');mi.innerHTML='';
+  const blocks=document.querySelectorAll('#misc-list .note-block');
+  if(!blocks.length){mi.innerHTML='<div style="color:#999;font-size:12px">（無臨時動議）</div>';}
+  else{blocks.forEach((b,i)=>{const id=b.id.replace('misc-block-','');const c=document.getElementById('misc-content-'+id)?.value.trim()||'（未填）';const r=document.getElementById('misc-result-'+id)?.value.trim()||'（未填）';mi.innerHTML+=`<div style="margin-bottom:12px"><div style="font-weight:500;font-size:12px;margin-bottom:4px">動議 ${i+1}</div><div class="pl">內容</div><div class="pd" style="margin-bottom:6px">${c}</div><div class="pl">決議</div><div class="pd">${r}</div></div>`;});}
+  document.getElementById('pdf-footer').textContent='紀錄產生時間：'+new Date().toLocaleString('zh-TW');
+  document.getElementById('print-area').style.display='block';
+  setTimeout(()=>{window.print();setTimeout(()=>{document.getElementById('print-area').style.display='none';},500);},150);
+}
+addMisc();
+
+let swotLoaded = false;
+function openModal(id){
+  if(id==='modal-swot'&&!swotLoaded){
+    document.getElementById('swot-frame').srcdoc=swotHTML;
+    swotLoaded=true;
+  }
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(id){document.getElementById(id).classList.remove('open');document.body.style.overflow='';}
+function closeModalOutside(e,id){if(e.target===document.getElementById(id))closeModal(id);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-overlay.open').forEach(m=>{m.classList.remove('open');document.body.style.overflow='';});});
+</script>
+<!-- ===== MODALS ===== -->
+<!-- SWOT Modal -->
+<div id="modal-swot" class="modal-overlay" onclick="closeModalOutside(event,'modal-swot')">
+  <div class="modal-box modal-wide" style="max-width:1100px;width:96vw;max-height:92vh">
+    <div class="modal-header">
+      <span>📊 大灣高中 SWOT 分析儀表板</span>
+      <button class="modal-close" onclick="closeModal('modal-swot')">✕</button>
+    </div>
+    <div style="flex:1;overflow:hidden;border-radius:0 0 16px 16px">
+      <iframe id="swot-frame" srcdoc="" style="width:100%;height:82vh;border:none;display:block"></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+const swotHTML = `<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大灣高中 SWOT</title>
+<script src="https://cdn.tailwindcss.com"><\/script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
+*{box-sizing:border-box}
+body{font-family:'Noto Sans TC',sans-serif;background:#020617;color:#f8fafc;margin:0;padding:24px;min-height:100vh}
+.page{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+h1{font-size:2.4rem;font-weight:900;color:#38bdf8;text-align:center;letter-spacing:-0.03em;text-shadow:0 0 12px rgba(56,189,248,.5);margin:0 0 4px}
+.subtitle{text-align:center;color:#475569;font-size:.9rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.full{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start}
+.glass{background:rgba(30,41,59,.4);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);border-radius:1.2rem;padding:28px;cursor:pointer;transition:all .35s ease}
+.neon-s{border-left:6px solid #10b981}.neon-w{border-left:6px solid #f59e0b}
+.neon-o{border-left:6px solid #3b82f6}.neon-t{border-left:6px solid #ef4444}
+.active-s{background:rgba(16,185,129,.15);box-shadow:0 0 30px rgba(16,185,129,.25);border:1px solid #10b981}
+.active-w{background:rgba(245,158,11,.15);box-shadow:0 0 30px rgba(245,158,11,.25);border:1px solid #f59e0b}
+.active-o{background:rgba(59,130,246,.15);box-shadow:0 0 30px rgba(59,130,246,.25);border:1px solid #3b82f6}
+.active-t{background:rgba(239,68,68,.15);box-shadow:0 0 30px rgba(239,68,68,.25);border:1px solid #ef4444}
+.card-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.card-icon{font-size:1.8rem;flex-shrink:0}
+.card-label{font-size:1.6rem;font-weight:700;text-transform:uppercase;letter-spacing:-.02em}
+.s-label{color:#34d399}.w-label{color:#fbbf24}.o-label{color:#60a5fa}.t-label{color:#f87171}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{display:flex;align-items:center;gap:12px;font-size:1.15rem;font-weight:700;white-space:nowrap}
+.dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.dot-s{background:#10b981}.dot-w{background:#f59e0b}.dot-o{background:#3b82f6}.dot-t{background:#ef4444}
+/* Right panel */
+.panel{background:rgba(30,41,59,.4);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);border-radius:1.2rem;padding:28px}
+.panel-title{font-size:1.2rem;font-weight:700;color:#38bdf8;margin-bottom:20px;padding-left:12px;border-left:4px solid #38bdf8}
+.school-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.school-item{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:10px}
+.school-main{background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.25)}
+.school-other{background:rgba(30,41,59,.5);border:1px solid rgba(255,255,255,.07)}
+.school-name{display:flex;align-items:center;gap:10px;font-size:1.1rem;font-weight:700}
+.school-tag{font-size:.95rem;font-style:italic}
+.tag-main{color:#38bdf8;font-weight:700;font-style:normal}
+.tag-red{color:rgba(248,113,113,.85)}.tag-slate{color:#94a3b8}.tag-amber{color:rgba(251,191,36,.85)}
+.analysis{background:rgba(15,23,42,.5);border:1px solid rgba(100,116,139,.3);border-radius:10px;padding:16px;color:#94a3b8;font-size:.95rem;line-height:1.7}
+footer{text-align:center;color:#334155;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;padding:8px 0}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#020617}::-webkit-scrollbar-thumb{background:#1e293b;border-radius:6px}
+<\/style>
+<\/head>
+<body>
+<div class="page">
+  <header>
+    <h1>大灣高中 SWOT 分析儀表板<\/h1>
+    <p class="subtitle">Educational Strategic Intelligence Hub<\/p>
+  <\/header>
+  <div class="full">
+    <div class="grid">
+      <div id="card-s" class="glass neon-s" onclick="sel('s')">
+        <div class="card-head"><span class="card-icon">🛡️<\/span><span class="card-label s-label">S 優勢<\/span><\/div>
+        <div class="items">
+          <div class="item"><span class="dot dot-s"><\/span>老師素質優良教學精湛<\/div>
+          <div class="item"><span class="dot dot-s"><\/span>繁星直升體制深具特色<\/div>
+        <\/div>
+      <\/div>
+      <div id="card-w" class="glass neon-w" onclick="sel('w')">
+        <div class="card-head"><span class="card-icon">⚠️<\/span><span class="card-label w-label">W 劣勢<\/span><\/div>
+        <div class="items">
+          <div class="item"><span class="dot dot-w"><\/span>校地狹小發展受限<\/div>
+          <div class="item"><span class="dot dot-w"><\/span>部分學科設備老舊<\/div>
+        <\/div>
+      <\/div>
+      <div id="card-o" class="glass neon-o" onclick="sel('o')">
+        <div class="card-head"><span class="card-icon">🚀<\/span><span class="card-label o-label">O 機會<\/span><\/div>
+        <div class="items">
+          <div class="item"><span class="dot dot-o"><\/span>大灣重劃區人口紅利<\/div>
+          <div class="item"><span class="dot dot-o"><\/span>教育部數位前導計畫<\/div>
+        <\/div>
+      <\/div>
+      <div id="card-t" class="glass neon-t" onclick="sel('t')">
+        <div class="card-head"><span class="card-icon">⚔️<\/span><span class="card-label t-label">T 威脅<\/span><\/div>
+        <div class="items">
+          <div class="item"><span class="dot dot-t"><\/span>沙崙高中全新硬體競爭<\/div>
+          <div class="item"><span class="dot dot-t"><\/span>南大附中國立品牌拉力<\/div>
+        <\/div>
+      <\/div>
+    <\/div>
+    <div class="panel">
+      <div class="panel-title">區域威脅觀察<\/div>
+      <div class="school-list">
+        <div class="school-item school-main"><div class="school-name"><span class="dot dot-o"><\/span>大灣高中<\/div><span class="school-tag tag-main">優勢<\/span><\/div>
+        <div class="school-item school-other"><div class="school-name"><span class="dot dot-t"><\/span>南大附中<\/div><span class="school-tag tag-red">國立資源<\/span><\/div>
+        <div class="school-item school-other"><div class="school-name"><span class="dot" style="background:#94a3b8"><\/span>南二中<\/div><span class="school-tag tag-slate">傳統名校<\/span><\/div>
+        <div class="school-item school-other"><div class="school-name"><span class="dot dot-w"><\/span>沙崙高中<\/div><span class="school-tag tag-amber">新興硬體<\/span><\/div>
+      <\/div>
+      <div class="analysis">目前大灣高中仍保有強大的「就近入學」與「繁星」吸引力，但在軟硬體方面需持續透過數位前導、高優計畫進行升級。<\/div>
+    <\/div>
+  <\/div>
+  <footer>© 2024 Dawan High School Strategic Analysis Platform<\/footer>
+<\/div>
+<script>
+function sel(q){
+  ['s','w','o','t'].forEach(t=>document.getElementById('card-'+t).classList.remove('active-'+t));
+  document.getElementById('card-'+q).classList.add('active-'+q);
+}
+<\/script>
+<\/body>
+<\/html>`;
+</script>
+
+</body>
+</html>
